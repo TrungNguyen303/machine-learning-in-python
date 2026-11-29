@@ -51,12 +51,14 @@
 # well-established baseline that is easy to interpret and
 # reproducible.
 
+from pathlib import Path
+
 import pandas as pd
 from statsmodels.tsa.arima.model import ARIMA
 
 # Load historical Bitcoin price data
 df = pd.read_csv(
-    "bitcoinPrice.csv",
+    Path(__file__).parent / "data" / "bitcoinPrice.csv",
     sep=";",                # CoinMarketCap exports are semicolon-separated
     encoding="utf-8-sig",   # strip the byte-order mark on the first header
     parse_dates=["timeOpen", "timeClose"],
