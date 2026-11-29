@@ -66,6 +66,7 @@ print("2) TEAM MEMBERS :", ", ".join(TEAM_MEMBERS))
 # ## 5) Reproducible code
 
 import os
+from pathlib import Path
 import pandas as pd
 import numpy as np
 
@@ -74,7 +75,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge
 
-DATA_PATH = "RAW_DATA_new 1.csv" # adjust if needed   
+DATA_PATH = Path(__file__).parent / "data" / "ski_jumping_results.csv"
 TARGET_DATE = pd.Timestamp("2025-12-21")  # Engelberg competition date
 
 LARGE_HILL_MIN_HS = 130
@@ -89,7 +90,6 @@ assert os.path.exists(DATA_PATH), f"File not found: {DATA_PATH}"
 raw = pd.read_csv(DATA_PATH)
 print("Loaded shape:", raw.shape)
 print("Columns:", raw.columns.tolist())
-raw.head()
 
 def small_points_score(true_top5, pred_top5):
     """Course scoring: 2 points exact place, 1 point if inside top5 but wrong place."""
