@@ -55,7 +55,12 @@ import pandas as pd
 from statsmodels.tsa.arima.model import ARIMA
 
 # Load historical Bitcoin price data
-df = pd.read_csv("bitcoinPrice.csv", parse_dates=["timeOpen", "timeClose"])
+df = pd.read_csv(
+    "bitcoinPrice.csv",
+    sep=";",                # CoinMarketCap exports are semicolon-separated
+    encoding="utf-8-sig",   # strip the byte-order mark on the first header
+    parse_dates=["timeOpen", "timeClose"],
+)
 
 # Ensure UTC timezone consistency
 df["timeOpen"] = df["timeOpen"].dt.tz_convert("UTC")
